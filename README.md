@@ -15,7 +15,7 @@ Abra o site no Safari, toque em **Compartilhar** e depois em **Adicionar à Tela
 
 ## Dados
 
-Os treinos ficam salvos no próprio aparelho. Nada é enviado para este repositório.
+Os treinos ficam salvos no próprio aparelho. Quem quiser ligar dois celulares digita o mesmo código nos dois: aí os dados também ficam num banco privado (Firebase Realtime Database), que só responde a quem tem o código. Nada é enviado para este repositório.
 
 ## Código
 

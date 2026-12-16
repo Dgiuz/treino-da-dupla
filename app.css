@@ -90,6 +90,13 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .convite .p13 .ic{width:18px;height:18px;vertical-align:-4px;color:var(--acc)}
 .convite .p13 b{color:var(--ink2)}
 .convite .btn{margin-top:10px}
+.convite .ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--tint);color:var(--acc)}
+.campo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:20px}
+.campo input{font-size:18px;font-weight:600;letter-spacing:.01em}
+.campo .btn{min-height:48px}
+.cod-msg{min-height:36px;margin:8px 2px 12px}
+.cod-msg.erro{color:var(--ink);font-weight:500}
+.codigo{display:block;text-align:center;font-size:34px;letter-spacing:.02em;background:var(--tint);color:var(--acc-d);border-radius:20px;padding:20px 8px;margin:20px 0}
 .fechar{display:grid;place-items:center;width:36px;height:36px;margin:-4px 0 0 -4px;color:#9a9bb5}
 .fechar .ic{width:18px;height:18px}
 #p-status{margin-top:auto;padding-top:20px;justify-content:center}

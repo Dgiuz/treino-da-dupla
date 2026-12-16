@@ -43,7 +43,7 @@ function mes(v) {
     '<div class="wrap sec"><h2>Calendário</h2><div class="card"><div class="cal">' + cal + '</div><div class="leg">' + R.map(r => '<span><i style="--c:' + r.cor + '"></i>' + r.nome + '</span>').join('') + '</div></div></div>' +
     '<div class="wrap sec"><h2>Desde o começo</h2><div class="card" style="padding-block:8px">' + TA.linhaVs(G, 'Pontos', 'pts') + TA.linhaVs(G, 'Treinos', 'n') + '<div class="leg" style="justify-content:space-between;margin:2px 0 6px">' + G.map(r => '<span><i style="--c:' + r.cor + '"></i>' + r.nome + '</span>').join('') + '</div></div></div>' +
 
-    '<div class="wrap sec"><h2>Últimos treinos</h2><div class="card" style="padding-block:6px">' + (ultimos.length ? '<ul class="hist">' + ultimos.map(t => '<li>' + TA.avatar(t.perfil) + '<span><b>' + E(TA.perfil(t.perfil).nome) + ', Treino ' + (t.tipo === 'B' ? 'B' : 'A') + '</b><small>' + E(TA.parseDia(t.data).toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '')) + ' · ' + TA.num(t.min) + ' min · ' + TA.num(t.series) + ' séries' + (t.cardio ? ' · cardio' : '') + '</small></span>' + (t.perfil === TA.s.perfil ? '<button class="lixo" data-apagar="' + E(t.id) + '" aria-label="Apagar este treino">' + TA.ic('lixo') + '</button>' : '<span></span>') + '</li>').join('') + '</ul>' : '<p class="vazio">Os treinos finalizados aparecem aqui.</p>') + '</div></div>';
+    '<div class="wrap sec"><h2>Últimos treinos</h2><div class="card" style="padding-block:6px">' + (ultimos.length ? '<ul class="hist">' + ultimos.map(t => '<li>' + TA.avatar(t.perfil) + '<span><b>' + E(TA.perfil(t.perfil).nome) + ', Treino ' + (t.tipo === 'B' ? 'B' : 'A') + '</b><small>' + E(TA.parseDia(t.data).toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '')) + ' · ' + TA.num(t.min) + ' min · ' + TA.num(t.series) + (TA.num(t.series) === 1 ? ' série' : ' séries') + (t.cardio ? ' · cardio' : '') + '</small></span>' + (t.perfil === TA.s.perfil ? '<button class="lixo" data-apagar="' + E(t.id) + '" aria-label="Apagar este treino">' + TA.ic('lixo') + '</button>' : '<span></span>') + '</li>').join('') + '</ul>' : '<p class="vazio">Os treinos finalizados aparecem aqui.</p>') + '</div></div>';
 
   const ir = d => { const n = new Date(y, m + d, 1); TA.s.mes = { y: n.getFullYear(), m: n.getMonth() }; mes(v); };
   $('#m-ant').onclick = () => ir(-1);
@@ -167,7 +167,7 @@ function opcoes(k, me, pf) {
 function perfil(v) {
   const me = TA.s.perfil, pf = TA.perfil(me), k = TA.s.edit;
   const pesos = pf.pesos.filter(p => p && TA.num(p.kg)).slice().sort((a, b) => a.d < b.d ? -1 : 1), ult = pesos[pesos.length - 1];
-  const st = { nuvem: 'Sincronizado: o que você salva aparece no celular do parceiro.', conectando: 'Conectando ao banco…', local: TA.noClaude ? 'Só neste aparelho. Entre na sua conta para sincronizar.' : 'Seus treinos ficam salvos neste celular, e os do parceiro no dele.', offline: 'Sem conexão agora. Os treinos ficam guardados e são enviados depois.' }[TA.st.modo];
+  const st = { nuvem: 'Sincronizado: o que você salva aparece no celular do parceiro.', conectando: 'Conectando ao banco…', local: TA.noClaude ? 'Só neste aparelho. Entre na sua conta para sincronizar.' : 'Por enquanto seus treinos ficam só neste celular, e os do parceiro no dele.', offline: 'Sem conexão agora. Os treinos ficam guardados e são enviados depois.' }[TA.st.modo];
   const pend = TA.store.pendentes().length, rol = v.querySelector('.abinhas') ? v.querySelector('.abinhas').scrollLeft : 0;
 
   v.innerHTML = '<div class="wrap"><div class="card editor"><div class="ret">' + TA.retrato(me, '-30 -4 260 194') + '</div><div class="abinhas" role="group" aria-label="O que mudar">' + ABAS.map(([id, n]) => '<button data-ed="' + id + '" aria-pressed="' + (id === k) + '">' + n + '</button>').join('') + '</div><div class="opc' + (['tom', 'pele', 'cor'].includes(k) ? ' q4' : '') + '" id="opc">' + opcoes(k, me, pf) + '</div></div>' +
@@ -180,8 +180,8 @@ function perfil(v) {
 
     '<div class="wrap sec"><h2>Parceiro e dados</h2><div class="card"><p style="font-size:15px">' + st + (TA.st.podeEscrever ? '' : ' Seu acesso é só de leitura: peça acesso de Colaborador ao dono do app.') + '</p>' +
       (pend ? '<div class="row entre" style="margin-top:12px"><span class="mute">' + pend + (pend === 1 ? ' treino' : ' treinos') + ' para enviar</span><button class="btn sm alt" id="enviar">Enviar agora</button></div>' : '') +
-      (TA.noClaude ? '<p class="p13" style="margin:10px 0 14px">Para o parceiro usar no celular dele, compartilhe o app com acesso de Colaborador.</p><claude-share></claude-share>' : '<button class="btn sm alt" id="link" style="margin-top:14px">Enviar o app para o parceiro</button>') + '</div>' +
-      '<div class="stack" style="margin-top:14px"><button class="btn alt" id="copia">Salvar cópia de segurança</button><label class="btn alt" for="restaurar" style="cursor:pointer">Restaurar cópia</label><input type="file" id="restaurar" accept=".json,application/json" hidden><button class="btn txt" id="trocar2">Trocar de perfil</button></div></div>';
+      (TA.noClaude ? '<p class="p13" style="margin:10px 0 14px">Para o parceiro usar no celular dele, compartilhe o app com acesso de Colaborador.</p><claude-share></claude-share>' : TA.ligacao.perfil()) + '</div>' +
+      '<div class="stack" style="margin-top:14px"><button class="btn alt" id="copia">Salvar cópia de segurança</button><label class="btn alt" for="restaurar" style="cursor:pointer">Restaurar cópia</label><input type="file" id="restaurar" accept=".json,application/json" hidden><button class="btn txt" id="trocar2">Trocar de perfil</button>' + (TA.nuvem.salvo() ? '<button class="btn txt" id="desligar" style="margin-top:0">Desligar este celular da nuvem</button>' : '') + '</div></div>';
 
   v.querySelector('.abinhas').scrollLeft = rol;
   const salvar = async (patch, msg) => { try { await TA.store.salvarPerfil(me, patch); if (msg) TA.toast(msg); } catch (e) { TA.toast(e && e.code === 'carregando' ? 'Ainda conectando. Tente em alguns segundos' : 'Não consegui salvar agora'); } };
@@ -208,7 +208,7 @@ function perfil(v) {
   const en = $('#enviar'); if (en) en.onclick = async () => { await TA.store.enviarPendentes(); perfil(v); };
   $('#copia').onclick = TA.copia.salvar;
   $('#restaurar').onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) TA.copia.restaurar(f); };
-  const lk = $('#link'); if (lk) lk.onclick = TA.enviarLink;
+  TA.ligacao.ligar();
   $('#trocar2').onclick = () => TA.app.sair();
 }
 

@@ -1,8 +1,8 @@
 /* Guarda o app no aparelho para abrir sem internet.
    A cada atualização publicada, mude VERSAO: é isso que faz os celulares baixarem os arquivos novos. */
-const VERSAO = '1ef7c7ee55';
+const VERSAO = 'edf66ac1c2';
 const CACHE = 'treino-' + VERSAO, FONTES = 'treino-fontes';
-const ARQUIVOS = ['index.html', 'app.css', 'dados.js', 'pwa.js', 'corpo.js', 'personagem.js', 'store.js', 'timers.js', 'treino.js', 'telas.js', 'app.js', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
+const ARQUIVOS = ['index.html', 'app.css', 'dados.js', 'pwa.js', 'corpo.js', 'personagem.js', 'store.js', 'nuvem.js', 'timers.js', 'treino.js', 'telas.js', 'app.js', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 const CSS_FONTE = 'https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap';
 
 /* a folha da Geist e os arquivos que ela cita */

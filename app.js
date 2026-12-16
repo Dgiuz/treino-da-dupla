@@ -21,7 +21,7 @@ function renderPerfis() {
     return '<div' + (ds === hs ? ' class="hj"' : '') + ' aria-label="' + d.getDate() + ': ' + (quem.map(p => p.nome).join(' e ') || 'sem treino') + '"><span class="wd">' + 'DSTQQSS'[d.getDay()] + '</span><span class="dn num">' + d.getDate() + '</span><span class="pts">' + quem.map(p => '<i style="--c:' + TA.perfil(p.id).cor + '"></i>').join('') + '</span></div>';
   }).join('');
   $('#p-placar').innerHTML = '<div class="card" style="padding:16px 14px 8px"><div class="semana">' + semana + '</div>' + TA.linhaVs(R, 'Treinos em ' + mes, 'n') + '</div>';
-  $('#p-convite').innerHTML = TA.convite.html(); TA.convite.ligar();
+  $('#p-convite').innerHTML = TA.convite.html() || TA.ligacao.cartao(); TA.convite.ligar(); TA.ligacao.ligar();
   const s = STATUS[TA.st.modo], el = $('#p-status');
   el.textContent = s[0] + (TA.st.modo === 'nuvem' ? ' entre os dois celulares' : '');
   el.style.setProperty('--sc', s[1]);
@@ -61,7 +61,7 @@ function abrirAba(a) {
 
 /* retrato dos dados que a aba mostra: se nada disso mudou, não precisa redesenhar (os timers da dupla também disparam aviso) */
 let chave = '';
-const chaveDados = () => [TA.st.modo, TA.st.podeEscrever, JSON.stringify(TA.data.treinos.map(t => [t.id, t.fim])), JSON.stringify(TA.data.perfis)].join('|');
+const chaveDados = () => [TA.st.modo, TA.st.podeEscrever, TA.store.pendentes().length, JSON.stringify(TA.data.treinos.map(t => [t.id, t.fim])), JSON.stringify(TA.data.perfis)].join('|');
 
 function renderAba() {
   chave = chaveDados();
